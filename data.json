@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-12T19:31:19.294629+00:00",
+  "generated_at": "2026-12-12T19:46:03.285545+00:00",
   "repo": "DigitalIndiaArchiver/KLGazette",
   "branch": "main",
   "stats": {
-    "total": 58584,
+    "total": 58592,
     "live": 53,
     "dead404": 0,
-    "unchecked": 57784,
+    "unchecked": 57792,
     "last_checked": "2026-12-12T19:09:17.537105+00:00",
     "date_min": "2007-05-22",
     "date_max": "2026-12-11",
@@ -55,9 +55,9 @@
       },
       {
         "year": 2013,
-        "total": 2164,
+        "total": 2165,
         "live": 0,
-        "unchecked": 2164,
+        "unchecked": 2165,
         "dead404": 0
       },
       {
@@ -132,34 +132,34 @@
       },
       {
         "year": 2024,
-        "total": 8719,
+        "total": 8721,
         "live": 0,
-        "unchecked": 8719,
+        "unchecked": 8721,
         "dead404": 0
       },
       {
         "year": 2025,
-        "total": 8892,
+        "total": 8896,
         "live": 0,
-        "unchecked": 8892,
+        "unchecked": 8896,
         "dead404": 0
       },
       {
         "year": 2026,
-        "total": 7418,
+        "total": 7419,
         "live": 0,
-        "unchecked": 7418,
+        "unchecked": 7419,
         "dead404": 0
       }
     ],
     "by_series": [
       {
         "series": "kerala_new",
-        "n": 33068
+        "n": 33069
       },
       {
         "series": "keralacompose",
-        "n": 25516
+        "n": 25523
       }
     ],
     "years": [
@@ -239,35 +239,75 @@
     "recent_commits": [
       {
         "date": "2026-12-12",
+        "author": "srikanthlogic",
+        "subject": "data: enrich departments + description titles from IA descriptions; SoK HTML links in search",
+        "sha": "e88c665"
+      },
+      {
+        "date": "2026-12-12",
         "author": "GazetteArchiver",
         "subject": "Initial commit: Kerala Gazette archive (58,584 entries from Internet Archive)",
         "sha": "6700f28"
       }
     ],
     "contributors": {
+      "srikanthlogic": 1,
       "GazetteArchiver": 1
     }
   },
   "runs": [
-    {
-      "name": "Datasette check",
-      "status": "in_progress",
-      "conclusion": null,
-      "event": "push",
-      "branch": "main",
-      "created_at": "2026-12-12T19:31:09Z",
-      "duration_min": 0.1,
-      "html_url": "https://github.com/DigitalIndiaArchiver/KLGazette/actions/runs/49016595653",
-      "run_number": 1
-    },
     {
       "name": "Deploy GitHub Pages",
       "status": "in_progress",
       "conclusion": null,
       "event": "push",
       "branch": "main",
-      "created_at": "2026-12-12T19:31:09Z",
+      "created_at": "2026-12-12T19:45:49Z",
       "duration_min": 0.1,
+      "html_url": "https://github.com/DigitalIndiaArchiver/KLGazette/actions/runs/49018104194",
+      "run_number": 2
+    },
+    {
+      "name": "Datasette check",
+      "status": "in_progress",
+      "conclusion": null,
+      "event": "push",
+      "branch": "main",
+      "created_at": "2026-12-12T19:45:49Z",
+      "duration_min": 0.1,
+      "html_url": "https://github.com/DigitalIndiaArchiver/KLGazette/actions/runs/49018104185",
+      "run_number": 2
+    },
+    {
+      "name": "pages build and deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "dynamic",
+      "branch": "gh-pages",
+      "created_at": "2026-12-12T19:35:19Z",
+      "duration_min": 0.6,
+      "html_url": "https://github.com/DigitalIndiaArchiver/KLGazette/actions/runs/49017023981",
+      "run_number": 1
+    },
+    {
+      "name": "Datasette check",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "push",
+      "branch": "main",
+      "created_at": "2026-12-12T19:31:09Z",
+      "duration_min": 0.3,
+      "html_url": "https://github.com/DigitalIndiaArchiver/KLGazette/actions/runs/49016595653",
+      "run_number": 1
+    },
+    {
+      "name": "Deploy GitHub Pages",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "push",
+      "branch": "main",
+      "created_at": "2026-12-12T19:31:09Z",
+      "duration_min": 0.3,
       "html_url": "https://github.com/DigitalIndiaArchiver/KLGazette/actions/runs/49016595630",
       "run_number": 1
     }
@@ -275,18 +315,18 @@
   "artifacts": [
     {
       "file": "kerala.db",
-      "size_bytes": 30232576,
-      "size": "28.8 MB",
-      "sha256": "05bb970c4bfcf34b43a2cc540b2dd49b8747cb5420a2635ee1a7e3f4b5b948f0",
+      "size_bytes": 41353216,
+      "size": "39.4 MB",
+      "sha256": "0178ab54f86569c09d556d7caefe19e4310cd7c7d6842feff4e50b335073a19c",
       "modified_in_git": null,
       "url": "artifacts/kerala.db",
       "kind": "SQLite DB"
     },
     {
       "file": "entries.csv",
-      "size_bytes": 16512331,
-      "size": "15.7 MB",
-      "sha256": "2f8791cf77ff92606871929d03329ed9e4a1030e15d0d5bed36cfde563e918f5",
+      "size_bytes": 21306452,
+      "size": "20.3 MB",
+      "sha256": "f37f92c02d5ed50c416c2053bf56e19f695c66ee5e33eeabf9d74df1a6251368",
       "modified_in_git": null,
       "url": "artifacts/entries.csv",
       "kind": "CSV export"
