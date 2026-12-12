@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+venv/
+.venv/
+.env
+*.db-journal
+*.db-wal
+*.db-shm
+_site/
+/runs.json
+# committed data (the DB is the source of truth and is committed)
+!data/*.db
+!data/*.csv

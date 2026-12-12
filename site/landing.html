@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__STATE_NAME__ — archived and searchable</title>
+<meta name="description" content="Search and download __STATE_NAME__ gazette PDFs — preserved with the Internet Archive and Wayback Machine.">
+<link rel="canonical" href="__SITE_URL__">
+<link rel="alternate" hreflang="en" href="__SITE_URL__">
+<meta name="index-url" content="search-index.json">
+<!--JSONLD_START-->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Dataset","@id":"__SITE_URL__#dataset","name":"__STATE_NAME__","alternateName":"__LOCAL_NAME__","description":"Searchable archive of __STATE_NAME__ gazettes: __TOTAL_ENTRIES__ entries between __YEARS_RANGE__, preserved via the Internet Archive.","url":"__SITE_URL__","inLanguage":["en"],"license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"temporalCoverage":"__YEARS_RANGE_CSV__","distribution":[{"@type":"DataDownload","encodingFormat":"application/x-sqlite3","contentUrl":"__SITE_URL__artifacts/tngazette.db"},{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"__SITE_URL__artifacts/entries.csv"}]},
+{"@type":"WebSite","@id":"__SITE_URL__#website","url":"__SITE_URL__","name":"__STATE_NAME__","potentialAction":{"@type":"SearchAction","target":"__SITE_URL__?q={search_term_string}","query-input":"required name=search_term_string"}}
+]}
+</script>
+<!--JSONLD_END-->
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗞️</text></svg>">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="masthead landing-mast">
+  <p class="kicker">__LOCAL_NAME__ · Official publications · __YEARS_RANGE__</p>
+  <h1>The __STATE_NAME__, archived<br>and finally searchable.</h1>
+  <p class="deck">Every gazette published by the Government of __STATE_NAME_ONLY__ —
+  collected from the Internet Archive's daily archival, link-checked, and free to download.</p>
+  <nav class="cta-row" aria-label="Sections">
+    <a class="button" href="#search">Search the archive</a>
+    <a class="button ghost" href="#browse">Browse by year</a>
+    <a class="button ghost" href="#data">Download the data</a>
+  </nav>
+  <form class="hero-search" id="hero-search" role="search">
+    <label class="visually-hidden" for="q-hero">Search the gazette archive</label>
+    <input id="q-hero" type="search" autocomplete="off" placeholder="Search by title, part, department or keyword…">
+    <button type="submit">Search</button>
+  </form>
+  __HERO_STATS__
+  __BRANCH_BANNER__
+</header>
+
+<main id="main">
+  <section id="why">
+    <h2>Why this archive exists</h2>
+    <div class="grid3">
+      <div class="card">
+        <h3>📜 The legal record</h3>
+        <p>The gazette is where government action becomes official: laws, orders, land-acquisition
+        notices, name changes, company notices and appointments take effect once published.</p>
+      </div>
+      <div class="card">
+        <h3>🌐 Links that disappear</h3>
+        <p>Department websites get redesigned and old PDFs vanish. The Internet Archive's daily
+        archival keeps copies with OCR text, so a dead source link is rarely a lost record.</p>
+      </div>
+      <div class="card">
+        <h3>🔓 Open by default</h3>
+        <p>The whole archive — database and spreadsheets — is downloadable free, for citizens,
+        journalists, researchers, and anyone building on open data.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="search">
+    <h2>Search the archive</h2>
+    <p>Try a keyword, department, part or date — e.g. <em>“land acquisition”</em> or <em>“name change”</em>.
+    Results link to the preserved copy on the Internet Archive, with accessible HTML conversions where available.</p>
+    <div class="card search-card">
+      <label class="visually-hidden" for="q">Search gazettes</label>
+      <input id="q" type="search" autocomplete="off" placeholder="Search __TOTAL_ENTRIES__ gazette entries…">
+      <p class="small" id="search-status">The search index loads on first keystroke.</p>
+      <p class="year-filter"><label for="year-filter">Year</label>
+        <select id="year-filter"><option value="">All years</option>__YEAR_OPTIONS__</select></p>
+      <div id="results" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="browse">
+    <h2>Browse by year</h2>
+    <p class="small">Each year opens the preserved archive for that year on the Internet Archive.</p>
+    __YEAR_CARDS__
+  </section>
+
+  <section id="inside">
+    <h2>What's inside</h2>
+    __TYPE_CARDS__
+    <div class="card">
+      <h3>Recently added examples</h3>
+      __SAMPLES__
+    </div>
+  </section>
+
+  <section id="data">
+    <h2>Download the data</h2>
+    <p>For offline searching, analysis or reuse. The SQLite database is the complete archive
+    (best with a free SQLite browser); the CSV opens in any spreadsheet.</p>
+    __DOWNLOADS__
+  </section>
+
+  <section id="faq">
+    <h2>Frequently asked questions</h2>
+    <details><summary>What is this archive?</summary>
+      <p>A free, independent archive of __STATE_NAME__ gazettes (__YEARS_RANGE__): __TOTAL_ENTRIES__
+      entries preserved via the Internet Archive, with link checking on a weekly schedule.</p></details>
+    <details><summary>How do I search?</summary>
+      <p>Use the search box at the top of this page or in the Search section, optionally filter
+      by year, or share a search with a <code>?q=…</code> deep link.</p></details>
+    <details><summary>How do I download the data?</summary>
+      <p>From the Download section above: the SQLite database or the CSV export.</p></details>
+    <details><summary>Is this an official government website?</summary>
+      <p>No — an independent preservation project. Documents are published by the
+      <a href="__PORTAL_URL__">Government of __STATE_NAME_ONLY__</a>.</p></details>
+  </section>
+
+  <section id="about">
+    <h2>About &amp; honesty box</h2>
+    <p>This is an independent archiving project, not a government website. Entries are sourced from
+    the Internet Archive's daily gazette archival (collection <em>gazetteofindia</em>, maintained by
+    Public Resource) and cross-checked against the official source
+    (<a href="__PORTAL_URL__">__PORTAL_URL__</a>). Last checked: __DATA_AS_OF__.</p>
+  </section>
+</main>
+
+<footer>
+  <p>__STATE_NAME__ · MIT-licensed code ·
+     <a href="__PORTAL_URL__">Source: __PORTAL_URL__</a> ·
+     <a href="__REPO_URL__">GitHub repository</a></p>
+  <p class="small">Maintainers: <a href="dashboard.html">project status dashboard</a>
+     (activity, automation runs, checksums) · Page generated __GENERATED_DATE__</p>
+</footer>
+
+<script src="assets/landing.js"></script>
+</body>
+</html>

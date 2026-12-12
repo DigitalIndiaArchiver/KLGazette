@@ -1,0 +1,53 @@
+name: Weekly Gazette Refresh
+
+on:
+  schedule:
+    - cron: '0 6 * * 1'  # Every Monday 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Initialize database
+        run: |
+          python scraper.py init
+          python scraper.py import-csv || true
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+      - name: Scrape new items from Internet Archive (last 30 days, overlap-safe)
+        run: python scraper.py scrape --since-days 30
+      - name: Check new item URLs
+        run: python scraper.py check --limit 3000 --concurrency 20 || true
+      - name: Generate report
+        run: python scraper.py stats > data/REPORT.txt
+      - name: Export CSVs
+        run: python scraper.py export-csv
+      - name: Upload data artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: gazette-data-${{ github.run_number }}
+          path: |
+            data/*.db
+            data/*.csv
+            data/REPORT.txt
+          retention-days: 90
+          if-no-files-found: warn
+      - name: Commit and push
+        run: |
+          git config user.name "GazetteArchiver Bot"
+          git config user.email "bot@digitalindiaarchiver.github.io"
+          git add data/
+          git diff --staged --quiet || git commit -m "Auto-refresh: $(date -u +%Y-%m-%d)"
+          git push
