@@ -1,0 +1,4 @@
+Kerala Gazette
+Repository: https://github.com/DigitalIndiaArchiver/KLGazette
+Source: https://compose.kerala.gov.in/
+Preservation: Internet Archive (gazetteofindia)

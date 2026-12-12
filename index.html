@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kerala Gazette — archived and searchable</title>
+<meta name="description" content="Search and download Kerala Gazette gazette PDFs — preserved with the Internet Archive and Wayback Machine.">
+<link rel="canonical" href="https://DigitalIndiaArchiver.github.io/KLGazette/">
+<link rel="alternate" hreflang="en" href="https://DigitalIndiaArchiver.github.io/KLGazette/">
+<meta name="index-url" content="search-index.json">
+<!--JSONLD_START-->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Dataset","@id":"https://DigitalIndiaArchiver.github.io/KLGazette/#dataset","name":"Kerala Gazette","alternateName":"കേരള ഗസറ്റ്","description":"Searchable archive of Kerala Gazette gazettes: 58,584 entries between 2007–2026, preserved via the Internet Archive.","url":"https://DigitalIndiaArchiver.github.io/KLGazette/","inLanguage":["en"],"license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"temporalCoverage":"2007/2026","distribution":[{"@type":"DataDownload","encodingFormat":"application/x-sqlite3","contentUrl":"https://DigitalIndiaArchiver.github.io/KLGazette/artifacts/tngazette.db"},{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://DigitalIndiaArchiver.github.io/KLGazette/artifacts/entries.csv"}]},
+{"@type":"WebSite","@id":"https://DigitalIndiaArchiver.github.io/KLGazette/#website","url":"https://DigitalIndiaArchiver.github.io/KLGazette/","name":"Kerala Gazette","potentialAction":{"@type":"SearchAction","target":"https://DigitalIndiaArchiver.github.io/KLGazette/?q={search_term_string}","query-input":"required name=search_term_string"}}
+]}
+</script>
+<!--JSONLD_END-->
+<link rel="stylesheet" href="assets/style.css?v=202612121931">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗞️</text></svg>">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="masthead landing-mast">
+  <p class="kicker">കേരള ഗസറ്റ് · Official publications · 2007–2026</p>
+  <h1>The Kerala Gazette, archived<br>and finally searchable.</h1>
+  <p class="deck">Every gazette published by the Government of Kerala —
+  collected from the Internet Archive's daily archival, link-checked, and free to download.</p>
+  <nav class="cta-row" aria-label="Sections">
+    <a class="button" href="#search">Search the archive</a>
+    <a class="button ghost" href="#browse">Browse by year</a>
+    <a class="button ghost" href="#data">Download the data</a>
+  </nav>
+  <form class="hero-search" id="hero-search" role="search">
+    <label class="visually-hidden" for="q-hero">Search the gazette archive</label>
+    <input id="q-hero" type="search" autocomplete="off" placeholder="Search by title, part, department or keyword…">
+    <button type="submit">Search</button>
+  </form>
+  <div class="herostats"><div><strong>58,584</strong> archive entries</div><div><strong>2007–2026</strong> · 20 years</div><div><strong>53</strong> live on the Internet Archive</div><div><strong>2</strong> series</div></div>
+  
+</header>
+
+<main id="main">
+  <section id="why">
+    <h2>Why this archive exists</h2>
+    <div class="grid3">
+      <div class="card">
+        <h3>📜 The legal record</h3>
+        <p>The gazette is where government action becomes official: laws, orders, land-acquisition
+        notices, name changes, company notices and appointments take effect once published.</p>
+      </div>
+      <div class="card">
+        <h3>🌐 Links that disappear</h3>
+        <p>Department websites get redesigned and old PDFs vanish. The Internet Archive's daily
+        archival keeps copies with OCR text, so a dead source link is rarely a lost record.</p>
+      </div>
+      <div class="card">
+        <h3>🔓 Open by default</h3>
+        <p>The whole archive — database and spreadsheets — is downloadable free, for citizens,
+        journalists, researchers, and anyone building on open data.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="search">
+    <h2>Search the archive</h2>
+    <p>Try a keyword, department, part or date — e.g. <em>“land acquisition”</em> or <em>“name change”</em>.
+    Results link to the preserved copy on the Internet Archive, with accessible HTML conversions where available.</p>
+    <div class="card search-card">
+      <label class="visually-hidden" for="q">Search gazettes</label>
+      <input id="q" type="search" autocomplete="off" placeholder="Search 58,584 gazette entries…">
+      <p class="small" id="search-status">The search index loads on first keystroke.</p>
+      <p class="year-filter"><label for="year-filter">Year</label>
+        <select id="year-filter"><option value="">All years</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option><option value="2020">2020</option><option value="2019">2019</option><option value="2018">2018</option><option value="2017">2017</option><option value="2016">2016</option><option value="2015">2015</option><option value="2014">2014</option><option value="2013">2013</option><option value="2012">2012</option><option value="2011">2011</option><option value="2010">2010</option><option value="2009">2009</option><option value="2008">2008</option><option value="2007">2007</option></select></p>
+      <div id="results" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="browse">
+    <h2>Browse by year</h2>
+    <p class="small">Each year opens the preserved archive for that year on the Internet Archive.</p>
+    <div class="years"><div class="yearcard"><div class="y">2007</div><div class="small">1,394 entries</div><a href="https://archive.org/advancedsearch.php?q=identifier%3Ain.gazette.kerala_new.*+AND+date%3A%5B2007-01-01+TO+2007-12-31%5D" target="_blank" rel="noopener">Archive.org ↗</a></div><div class="yearcard"><div class="y">2008</div><div class="small">2,074 entries</div><a href="https://archive.org/advancedsearch.php?q=identifier%3Ain.gazette.kerala_new.*+AND+date%3A%5B2008-01-01+TO+2008-12-31%5D" target="_blank" rel="noopener">Archive.org ↗</a></div><div class="yearcard"><div class="y">2009</div><div class="small">2,194 entries</div><a href="https://archive.org/advancedsearch.php?q=identifier%3Ain.gazette.kerala_new.*+AND+date%3A%5B2009-01-01+TO+2009-12-31%5D" target="_blank" rel="noopener">Archive.org ↗</a></div><div class="yearcard"><div class="y">2010</div><div class="small">1,983 entries</div><a href="https://archive.org/advancedsearch.php?q=identifier%3Ain.gazette.kerala_new.*+AND+date%3A%5B2010-01-01+TO+2010-12-31%5D" target="_blank" rel="noopener">Archive.org ↗</a></div><div class="yearcard"><div class="y">2011</div><div class="small">2,046 entries</div><a href="https://archive.org/advancedsearch.php?q=identifier%3Ain.gazette.kerala_new.*+AND+date%3A%5B2011-01-01+TO+2011-12-31%5D" target="_blank" rel="noopener">Archive.org ↗</a></div><div class="yearcard"><div class="y">2012</div><div class="small">2,228 entries</div><a href="https://archive.org/advancedsearch.php?q=identifier%3Ain.gazette.kerala_new.*+AND+date%3A%5B2012-01-01+TO+2012-12-31%5D" target="_blank" rel="noopener">Archive.org ↗</a></div><div class="yearcard"><div class="y">2013</div><div class="small">2,164 entries</div><a href="https://archive.org/advancedsearch.php?q=identifier%3Ain.gazette.kerala_new.*+AND+date%3A%5B2013-01-01+TO+2013-12-31%5D" target="_blank" rel="noopener">Archive.org ↗</a></div><div class="yearcard"><div class="y">2014</div><div class="small">2,066 entries</div><a href="https://archive.org/advancedsearch.php?q=identifier%3Ain.gazette.kerala_new.*+AND+date%3A%5B2014-01-01+TO+2014-12-31%5D" target="_blank" rel="noopener">Archive.org ↗</a></div><div class="yearcard"><div class="y">2015</div><div class="small">1,926 entries</div><a href="https://archive.org/advancedsearch.php?q=identifier%3Ain.gazette.kerala_new.*+AND+date%3A%5B2015-01-01+TO+2015-12-31%5D" target="_blank" rel="noopener">Archive.org ↗</a></div><div class="yearcard"><div class="y">2016</div><div class="small">1,433 entries</div><a href="https://archive.org/advancedsearch.php?q=identifier%3Ain.gazette.kerala_new.*+AND+date%3A%5B2016-01-01+TO+2016-12-31%5D" target="_blank" rel="noopener">Archive.org ↗</a></div><div class="yearcard"><div class="y">2017</div><div class="small">1,441 entries</div><a href="https://archive.org/advancedsearch.php?q=identifier%3Ain.gazette.kerala_new.*+AND+date%3A%5B2017-01-01+TO+2017-12-31%5D" target="_blank" rel="noopener">Archive.org ↗</a></div><div class="yearcard"><div class="y">2018</div><div class="small">1,236 entries</div><a href="https://archive.org/advancedsearch.php?q=identifier%3Ain.gazette.kerala_new.*+AND+date%3A%5B2018-01-01+TO+2018-12-31%5D" target="_blank" rel="noopener">Archive.org ↗</a></div><div class="yearcard"><div class="y">2019</div><div class="small">1,785 entries</div><a href="https://archive.org/advancedsearch.php?q=identifier%3Ain.gazette.kerala_new.*+AND+date%3A%5B2019-01-01+TO+2019-12-31%5D" target="_blank" rel="noopener">Archive.org ↗</a></div><div class="yearcard"><div class="y">2020</div><div class="small">3,868 entries</div><a href="https://archive.org/advancedsearch.php?q=identifier%3Ain.gazette.kerala_new.*+AND+date%3A%5B2020-01-01+TO+2020-12-31%5D" target="_blank" rel="noopener">Archive.org ↗</a></div><div class="yearcard"><div class="y">2021</div><div class="small">4,645 entries</div><a href="https://archive.org/advancedsearch.php?q=identifier%3Ain.gazette.kerala_new.*+AND+date%3A%5B2021-01-01+TO+2021-12-31%5D" target="_blank" rel="noopener">Archive.org ↗</a></div><div class="yearcard"><div class="y">2022</div><div class="small">585 entries</div><a href="https://archive.org/advancedsearch.php?q=identifier%3Ain.gazette.kerala_new.*+AND+date%3A%5B2022-01-01+TO+2022-12-31%5D" target="_blank" rel="noopener">Archive.org ↗</a></div><div class="yearcard"><div class="y">2023</div><div class="small">487 entries</div><a href="https://archive.org/advancedsearch.php?q=identifier%3Ain.gazette.kerala_new.*+AND+date%3A%5B2023-01-01+TO+2023-12-31%5D" target="_blank" rel="noopener">Archive.org ↗</a></div><div class="yearcard"><div class="y">2024</div><div class="small">8,719 entries</div><a href="https://archive.org/advancedsearch.php?q=identifier%3Ain.gazette.kerala_new.*+AND+date%3A%5B2024-01-01+TO+2024-12-31%5D" target="_blank" rel="noopener">Archive.org ↗</a></div><div class="yearcard"><div class="y">2025</div><div class="small">8,892 entries</div><a href="https://archive.org/advancedsearch.php?q=identifier%3Ain.gazette.kerala_new.*+AND+date%3A%5B2025-01-01+TO+2025-12-31%5D" target="_blank" rel="noopener">Archive.org ↗</a></div><div class="yearcard"><div class="y">2026</div><div class="small">7,418 entries</div><a href="https://archive.org/advancedsearch.php?q=identifier%3Ain.gazette.kerala_new.*+AND+date%3A%5B2026-01-01+TO+2026-12-31%5D" target="_blank" rel="noopener">Archive.org ↗</a></div></div>
+  </section>
+
+  <section id="inside">
+    <h2>What's inside</h2>
+    <div class="grid3"><div class="card"><h3>kerala_new</h3><p><strong>33,068</strong> preserved entries.</p></div><div class="card"><h3>keralacompose</h3><p><strong>25,516</strong> preserved entries.</p></div></div>
+    <div class="card">
+      <h3>Recently added examples</h3>
+      <ul class="search-results"><li><a href="https://archive.org/details/in.gazette.keralacompose.2026-12-11.extraordinary-52996" target="_blank" rel="noopener">Kerala Gazette, 2026-12-11, Extraordinary, Number 3337</a> <span class="small">· 2026-12-11</span></li><li><a href="https://archive.org/details/in.gazette.keralacompose.2026-12-11.extraordinary-52995" target="_blank" rel="noopener">Kerala Gazette, 2026-12-11, Extraordinary, Number 3336</a> <span class="small">· 2026-12-11</span></li><li><a href="https://archive.org/details/in.gazette.keralacompose.2026-12-11.extraordinary-52994" target="_blank" rel="noopener">Kerala Gazette, 2026-12-11, Extraordinary, Number 3335</a> <span class="small">· 2026-12-11</span></li><li><a href="https://archive.org/details/in.gazette.keralacompose.2026-12-11.extraordinary-52993" target="_blank" rel="noopener">Kerala Gazette, 2026-12-11, Extraordinary, Number 3334</a> <span class="small">· 2026-12-11</span></li><li><a href="https://archive.org/details/in.gazette.keralacompose.2026-12-11.extraordinary-52992" target="_blank" rel="noopener">Kerala Gazette, 2026-12-11, Extraordinary, Number 3333</a> <span class="small">· 2026-12-11</span></li></ul>
+    </div>
+  </section>
+
+  <section id="data">
+    <h2>Download the data</h2>
+    <p>For offline searching, analysis or reuse. The SQLite database is the complete archive
+    (best with a free SQLite browser); the CSV opens in any spreadsheet.</p>
+    <div class="dlgrid"><div class="dlcard"><div class="fn"><a href="artifacts/kerala.db">kerala.db</a></div><p class="small">28.8 MB · The complete archive in one file. Open with a free SQLite browser, or query it with Python/SQL.</p></div><div class="dlcard"><div class="fn"><a href="artifacts/entries.csv">entries.csv</a></div><p class="small">15.7 MB · All entries as a spreadsheet: identifier, date, title, series and archive.org links.</p></div></div>
+  </section>
+
+  <section id="faq">
+    <h2>Frequently asked questions</h2>
+    <details><summary>What is this archive?</summary>
+      <p>A free, independent archive of Kerala Gazette gazettes (2007–2026): 58,584
+      entries preserved via the Internet Archive, with link checking on a weekly schedule.</p></details>
+    <details><summary>How do I search?</summary>
+      <p>Use the search box at the top of this page or in the Search section, optionally filter
+      by year, or share a search with a <code>?q=…</code> deep link.</p></details>
+    <details><summary>How do I download the data?</summary>
+      <p>From the Download section above: the SQLite database or the CSV export.</p></details>
+    <details><summary>Is this an official government website?</summary>
+      <p>No — an independent preservation project. Documents are published by the
+      <a href="https://compose.kerala.gov.in/">Government of Kerala</a>.</p></details>
+  </section>
+
+  <section id="about">
+    <h2>About &amp; honesty box</h2>
+    <p>This is an independent archiving project, not a government website. Entries are sourced from
+    the Internet Archive's daily gazette archival (collection <em>gazetteofindia</em>, maintained by
+    Public Resource) and cross-checked against the official source
+    (<a href="https://compose.kerala.gov.in/">https://compose.kerala.gov.in/</a>). Last checked: last checked 2026-12-12.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Kerala Gazette · MIT-licensed code ·
+     <a href="https://compose.kerala.gov.in/">Source: https://compose.kerala.gov.in/</a> ·
+     <a href="https://github.com/DigitalIndiaArchiver/KLGazette">GitHub repository</a></p>
+  <p class="small">Maintainers: <a href="dashboard.html">project status dashboard</a>
+     (activity, automation runs, checksums) · Page generated 2026-12-12</p>
+</footer>
+
+<script src="assets/landing.js?v=202612121931"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+# Kerala Gazette
+
+> Kerala Gazette (കേരള ഗസറ്റ്) — 58,584 entries, 2007–2026, preserved via the Internet Archive (collection gazetteofindia). 53 live.
+
+## Pages
+- [Homepage](https://DigitalIndiaArchiver.github.io/KLGazette/)
+- [Dashboard](https://DigitalIndiaArchiver.github.io/KLGazette/dashboard.html)
+- [Repository](https://github.com/DigitalIndiaArchiver/KLGazette)
+
+## Data downloads
+- [SQLite database](https://DigitalIndiaArchiver.github.io/KLGazette/artifacts/kerala.db)
+- [Entries CSV](https://DigitalIndiaArchiver.github.io/KLGazette/artifacts/entries.csv)
+- [Machine-readable stats (JSON)](https://DigitalIndiaArchiver.github.io/KLGazette/data.json)
+- [Search index JSON](https://DigitalIndiaArchiver.github.io/KLGazette/search-index.json)
+
+## Citation
+Kerala Gazette — https://DigitalIndiaArchiver.github.io/KLGazette/ — Documents are published by the Government of Kerala; code is MIT licensed. Independent archive, not an official website.
