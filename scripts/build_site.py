@@ -84,7 +84,7 @@ def landing_data(db_path):
     conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
     conn.row_factory = sqlite3.Row
     samples = [dict(r) for r in conn.execute("""
-        SELECT identifier, date, title, part, series, ia_url FROM entries
+        SELECT identifier, date, title, part, department, series, ia_url FROM entries
         WHERE title IS NOT NULL AND title != '' ORDER BY date DESC, identifier DESC LIMIT 5""")]
     _html_base = STATE.get("html_base_url", "")
     _html_prefixes = STATE.get("html_prefixes", [])
@@ -96,9 +96,9 @@ def landing_data(db_path):
         "i": (r["identifier"].split(".")[-1] if r["identifier"] else ""),
         "d": r["date"] or "", "t": r["title"] or "",
         "u": r["ia_url"] or "", "w": "", "h": _html_url(r["identifier"]),
-        "k": " · ".join(x for x in [r["series"], r["part"]] if x),
+        "k": " · ".join(x for x in [r["series"], r["part"], r["department"]] if x),
     } for r in conn.execute(
-        "SELECT identifier, date, title, part, series, ia_url FROM entries ORDER BY date, identifier")]
+        "SELECT identifier, date, title, part, department, series, ia_url FROM entries ORDER BY date, identifier")]
     conn.close()
     return {"samples": samples, "search_index": search}
 
