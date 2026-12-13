@@ -8,6 +8,7 @@
 <link rel="canonical" href="https://DigitalIndiaArchiver.github.io/KLGazette/">
 <link rel="alternate" hreflang="en" href="https://DigitalIndiaArchiver.github.io/KLGazette/">
 <meta name="index-url" content="search-index.json">
+<meta name="embeddings-url" content="embeddings.bin">
 <!--JSONLD_START-->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -16,7 +17,7 @@
 ]}
 </script>
 <!--JSONLD_END-->
-<link rel="stylesheet" href="assets/style.css?v=202612121946">
+<link rel="stylesheet" href="assets/style.css?v=202612130150">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗞️</text></svg>">
 </head>
 <body>
@@ -70,7 +71,9 @@
       <label class="visually-hidden" for="q">Search gazettes</label>
       <input id="q" type="search" autocomplete="off" placeholder="Search 58,592 gazette entries…">
       <p class="small" id="search-status">The search index loads on first keystroke.</p>
-      <p class="year-filter"><label for="year-filter">Year</label>
+      <p class="year-filter"><label for="search-mode">Mode</label>
+        <select id="search-mode"><option value="keyword">Keyword</option><option value="semantic">Semantic</option></select>
+        <label for="year-filter">Year</label>
         <select id="year-filter"><option value="">All years</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option><option value="2020">2020</option><option value="2019">2019</option><option value="2018">2018</option><option value="2017">2017</option><option value="2016">2016</option><option value="2015">2015</option><option value="2014">2014</option><option value="2013">2013</option><option value="2012">2012</option><option value="2011">2011</option><option value="2010">2010</option><option value="2009">2009</option><option value="2008">2008</option><option value="2007">2007</option></select></p>
       <div id="results" aria-live="polite"></div>
     </div>
@@ -127,9 +130,9 @@
      <a href="https://compose.kerala.gov.in/">Source: https://compose.kerala.gov.in/</a> ·
      <a href="https://github.com/DigitalIndiaArchiver/KLGazette">GitHub repository</a></p>
   <p class="small">Maintainers: <a href="dashboard.html">project status dashboard</a>
-     (activity, automation runs, checksums) · Page generated 2026-12-12</p>
+     (activity, automation runs, checksums) · Page generated 2026-12-13</p>
 </footer>
 
-<script src="assets/landing.js?v=202612121946"></script>
+<script src="assets/landing.js?v=202612130150"></script>
 </body>
 </html>

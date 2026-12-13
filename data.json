@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T19:46:03.285545+00:00",
+  "generated_at": "2026-12-13T01:50:19.390336+00:00",
   "repo": "DigitalIndiaArchiver/KLGazette",
   "branch": "main",
   "stats": {
@@ -238,6 +238,24 @@
     ],
     "recent_commits": [
       {
+        "date": "2026-12-13",
+        "author": "srikanthlogic",
+        "subject": "fix: numpy in requirements + lazy embeddings import (site build must not crash without it)",
+        "sha": "da91c70"
+      },
+      {
+        "date": "2026-12-13",
+        "author": "srikanthlogic",
+        "subject": "scraper: department regex stops at Subject:/Office: (and Part/Title boundaries)",
+        "sha": "f9c0247"
+      },
+      {
+        "date": "2026-12-13",
+        "author": "srikanthlogic",
+        "subject": "embeddings: document vectors + issuer centroids + semantic search mode",
+        "sha": "7a73cd4"
+      },
+      {
         "date": "2026-12-12",
         "author": "srikanthlogic",
         "subject": "data: enrich departments + description titles from IA descriptions; SoK HTML links in search",
@@ -251,7 +269,7 @@
       }
     ],
     "contributors": {
-      "srikanthlogic": 1,
+      "srikanthlogic": 4,
       "GazetteArchiver": 1
     }
   },
@@ -262,19 +280,52 @@
       "conclusion": null,
       "event": "push",
       "branch": "main",
+      "created_at": "2026-12-13T01:50:07Z",
+      "duration_min": 0.0,
+      "html_url": "https://github.com/DigitalIndiaArchiver/KLGazette/actions/runs/49053168753",
+      "run_number": 4
+    },
+    {
+      "name": "Deploy GitHub Pages",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "push",
+      "branch": "main",
+      "created_at": "2026-12-13T01:46:15Z",
+      "duration_min": 0.3,
+      "html_url": "https://github.com/DigitalIndiaArchiver/KLGazette/actions/runs/49052841187",
+      "run_number": 3
+    },
+    {
+      "name": "pages build and deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "dynamic",
+      "branch": "gh-pages",
+      "created_at": "2026-12-12T19:46:13Z",
+      "duration_min": 3.1,
+      "html_url": "https://github.com/DigitalIndiaArchiver/KLGazette/actions/runs/49018144311",
+      "run_number": 2
+    },
+    {
+      "name": "Deploy GitHub Pages",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "push",
+      "branch": "main",
       "created_at": "2026-12-12T19:45:49Z",
-      "duration_min": 0.1,
+      "duration_min": 0.4,
       "html_url": "https://github.com/DigitalIndiaArchiver/KLGazette/actions/runs/49018104194",
       "run_number": 2
     },
     {
       "name": "Datasette check",
-      "status": "in_progress",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "failure",
       "event": "push",
       "branch": "main",
       "created_at": "2026-12-12T19:45:49Z",
-      "duration_min": 0.1,
+      "duration_min": 0.5,
       "html_url": "https://github.com/DigitalIndiaArchiver/KLGazette/actions/runs/49018104185",
       "run_number": 2
     },
@@ -317,7 +368,7 @@
       "file": "kerala.db",
       "size_bytes": 41353216,
       "size": "39.4 MB",
-      "sha256": "0178ab54f86569c09d556d7caefe19e4310cd7c7d6842feff4e50b335073a19c",
+      "sha256": "63281a6823a9abe3e3340f693e7a97350ae48aaee500e1856c399856858bcaa5",
       "modified_in_git": null,
       "url": "artifacts/kerala.db",
       "kind": "SQLite DB"
@@ -348,5 +399,10 @@
       "in.gazette.kerala_new.",
       "in.gazette.keralacompose."
     ]
+  },
+  "embeddings": {
+    "documents": 58592,
+    "issuers": 200,
+    "embeddings_bytes": 14999552
   }
 }
