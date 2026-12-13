@@ -32,6 +32,8 @@ except ImportError:
 IA_SEARCH = "https://archive.org/advancedsearch.php"
 DATE_IN_ID = re.compile(r"(\d{4})-(\d{2})-(\d{2})")
 PART_IN_TITLE = re.compile(r"Part\s+([^,]+)", re.I)
+DEPT_IN_DESC = re.compile(r"Department:\s*(.+?)(?:\s+Part Number:|\s+Title:|\s+Gazette Source:|$)", re.I)
+TITLE_IN_DESC = re.compile(r"\bTitle:\s*([^<]+)", re.I)
 
 
 def ia_session():
@@ -48,7 +50,7 @@ def _fetch_window(session, q, rows=1000):
     page, total = 1, None
     while True:
         r = session.get(IA_SEARCH, params={
-            "q": q, "fl[]": ["identifier", "title", "date"], "rows": rows,
+            "q": q, "fl[]": ["identifier", "title", "date", "description"], "rows": rows,
             "page": page, "sort[]": "date asc", "output": "json"}, timeout=60)
         r.raise_for_status()
         resp = r.json()["response"]
@@ -116,13 +118,17 @@ def doc_to_row(doc, prefix):
         m = DATE_IN_ID.search(ident)
         date = f"{m.group(1)}-{m.group(2)}-{m.group(3)}" if m else None
     title = doc.get("title") or ident
+    _dm = TITLE_IN_DESC.search(doc.get("description") or "")
+    if _dm and _dm.group(1).strip() not in title:
+        title = f"{title} — {_dm.group(1).strip()}"
     pm = PART_IN_TITLE.search(title)
     return {
         "identifier": ident, "date": date,
         "year": int(date[:4]) if date else None,
         "title": title,
         "part": pm.group(1).strip() if pm else "",
-        "department": "",
+        "department": (DEPT_IN_DESC.search(doc.get("description") or "").group(1).strip().rstrip(":")
+                       if DEPT_IN_DESC.search(doc.get("description") or "") else ""),
         "series": prefix.rstrip(".").split(".")[-1] if prefix else "",
         "ia_url": f"https://archive.org/details/{ident}",
     }
