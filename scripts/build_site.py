@@ -26,6 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+import embeddings as _emb  # noqa: E402
 import gazette_db  # noqa: E402
 from gazette_db import DATA_DIR  # noqa: E402
 from state_config import STATE  # noqa: E402
@@ -231,7 +232,7 @@ def render_landing(stats, landing, artifacts, branch, now):
     }
 
 
-def render_dashboard(stats, activity, runs, artifacts, art_bytes, branch, now):
+def render_dashboard(stats, activity, runs, artifacts, art_bytes, branch, now, issuer_rows=None):
     years = stats["years"]
     ymap = {r["year"]: r for r in stats["by_year"]}
     mx = max([r["total"] for r in stats["by_year"]] + [1])
@@ -305,6 +306,22 @@ def render_dashboard(stats, activity, runs, artifacts, art_bytes, branch, now):
     banner = ""
     if branch and branch != "main":
         banner = f'<p class="banner">Preview build from branch <code>{esc(branch)}</code>. Production deployment runs from <code>main</code>.</p>'
+    # Top issuer-similarity pairs from department centroid embeddings.
+    issuer_html = "<p class=\"small\">No issuer embeddings yet.</p>"
+    if issuer_rows and len(issuer_rows) > 1:
+        import itertools as _it
+        _pairs = []
+        for a, b in _it.combinations(issuer_rows[:60], 2):
+            _sim = sum(x * y for x, y in zip(a["vector"], b["vector"]))
+            _pairs.append((_sim, a, b))
+        _pairs.sort(key=lambda t: -t[0])
+        _rows = "".join(
+            f'<tr><td style="text-align:left">{esc(a["issuer"])}</td><td>{fmt(a["count"])}</td>'
+            f'<td style="text-align:left">{esc(b["issuer"])}</td><td>{fmt(b["count"])}</td><td>{sim:.3f}</td></tr>'
+            for sim, a, b in _pairs[:8])
+        issuer_html = ("<p class=\"small\">Most similar issuing departments by embedding centroid "
+                       f"(of {fmt(len(issuer_rows))} issuers; full vectors in <a href=\"issuers.json\">issuers.json</a>).</p>"
+                       f'<table><thead><tr><th>Issuer</th><th>Entries</th><th>Issuer</th><th>Entries</th><th>Cosine</th></tr></thead><tbody>{_rows}</tbody></table>')
     checked = [v for v in (stats["last_checked"],) if v]
     return {
         **config_tokens(),
@@ -322,6 +339,7 @@ def render_dashboard(stats, activity, runs, artifacts, art_bytes, branch, now):
         "__RUNS_TABLE__": runs_html,
         "__RUNS_NOTE__": esc(runs_note),
         "__ARTIFACTS_TABLE__": artifacts_html,
+        "__ISSUER_SIMILARITY__": issuer_html,
     }
 
 
@@ -431,9 +449,17 @@ def main(argv=None):
                "state": STATE}
     _v = now.strftime("%Y%m%d%H%M")
 
+    _emb_info = {}
+    try:
+        _emb_info = _emb.build_from_db(db_path, out)
+        print(f"embeddings: {_emb_info.get('documents')} docs, {_emb_info.get('issuers')} issuers")
+    except Exception as e:
+        print(f"WARNING: embeddings build failed ({e})", file=sys.stderr)
+    payload["embeddings"] = {k: v for k, v in _emb_info.items() if k != "issuer_rows"}
     dash_template = (ROOT / "site" / "template.html").read_text(encoding="utf-8")
     dash = dash_template.replace("__CHART_DATA_JSON__", json.dumps(payload).replace("</", "<\\/"))
-    for k, v in render_dashboard(stats, activity, runs, artifacts, art_bytes, branch, now).items():
+    for k, v in render_dashboard(stats, activity, runs, artifacts, art_bytes, branch, now,
+                                  issuer_rows=_emb_info.get("issuer_rows")).items():
         dash = dash.replace(k, v)
     dash = dash.replace('href="assets/style.css"', f'href="assets/style.css?v={_v}"') \
                .replace('src="assets/app.js"', f'src="assets/app.js?v={_v}"')
