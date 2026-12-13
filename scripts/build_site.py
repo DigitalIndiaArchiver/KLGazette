@@ -451,6 +451,7 @@ def main(argv=None):
 
     _emb_info = {}
     try:
+        import embeddings as _emb
         _emb_info = _emb.build_from_db(db_path, out)
         print(f"embeddings: {_emb_info.get('documents')} docs, {_emb_info.get('issuers')} issuers")
     except Exception as e:
