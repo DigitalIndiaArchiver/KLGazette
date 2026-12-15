@@ -1,42 +1,42 @@
 {
-  "generated_at": "2026-12-13T01:50:19.390336+00:00",
+  "generated_at": "2026-12-15T01:18:58.996671+00:00",
   "repo": "DigitalIndiaArchiver/KLGazette",
   "branch": "main",
   "stats": {
-    "total": 58592,
-    "live": 53,
+    "total": 58603,
+    "live": 676,
     "dead404": 0,
-    "unchecked": 57792,
-    "last_checked": "2026-12-12T19:09:17.537105+00:00",
+    "unchecked": 54803,
+    "last_checked": "2026-12-15T00:28:38.372550+00:00",
     "date_min": "2007-05-22",
-    "date_max": "2026-12-11",
+    "date_max": "2026-12-14",
     "by_year": [
       {
         "year": 2007,
         "total": 1394,
-        "live": 53,
-        "unchecked": 594,
+        "live": 126,
+        "unchecked": 394,
         "dead404": 0
       },
       {
         "year": 2008,
         "total": 2074,
-        "live": 0,
-        "unchecked": 2074,
+        "live": 154,
+        "unchecked": 1074,
         "dead404": 0
       },
       {
         "year": 2009,
         "total": 2194,
-        "live": 0,
-        "unchecked": 2194,
+        "live": 249,
+        "unchecked": 1194,
         "dead404": 0
       },
       {
         "year": 2010,
         "total": 1983,
-        "live": 0,
-        "unchecked": 1983,
+        "live": 147,
+        "unchecked": 1183,
         "dead404": 0
       },
       {
@@ -146,9 +146,9 @@
       },
       {
         "year": 2026,
-        "total": 7419,
+        "total": 7430,
         "live": 0,
-        "unchecked": 7419,
+        "unchecked": 7430,
         "dead404": 0
       }
     ],
@@ -159,7 +159,7 @@
       },
       {
         "series": "keralacompose",
-        "n": 25523
+        "n": 25534
       }
     ],
     "years": [
@@ -238,6 +238,12 @@
     ],
     "recent_commits": [
       {
+        "date": "2026-12-15",
+        "author": "GazetteArchiver Bot",
+        "subject": "Auto-refresh: 2026-12-15",
+        "sha": "74bd9a3"
+      },
+      {
         "date": "2026-12-13",
         "author": "srikanthlogic",
         "subject": "fix: numpy in requirements + lazy embeddings import (site build must not crash without it)",
@@ -270,6 +276,7 @@
     ],
     "contributors": {
       "srikanthlogic": 4,
+      "GazetteArchiver Bot": 1,
       "GazetteArchiver": 1
     }
   },
@@ -278,10 +285,43 @@
       "name": "Deploy GitHub Pages",
       "status": "in_progress",
       "conclusion": null,
+      "event": "workflow_run",
+      "branch": "main",
+      "created_at": "2026-12-15T01:18:44Z",
+      "duration_min": 0.1,
+      "html_url": "https://github.com/DigitalIndiaArchiver/KLGazette/actions/runs/49437082267",
+      "run_number": 5
+    },
+    {
+      "name": "Weekly Gazette Refresh",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "schedule",
+      "branch": "main",
+      "created_at": "2026-12-15T00:28:17Z",
+      "duration_min": 50.4,
+      "html_url": "https://github.com/DigitalIndiaArchiver/KLGazette/actions/runs/49429331167",
+      "run_number": 1
+    },
+    {
+      "name": "pages build and deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "dynamic",
+      "branch": "gh-pages",
+      "created_at": "2026-12-13T01:50:28Z",
+      "duration_min": 0.5,
+      "html_url": "https://github.com/DigitalIndiaArchiver/KLGazette/actions/runs/49053203522",
+      "run_number": 3
+    },
+    {
+      "name": "Deploy GitHub Pages",
+      "status": "completed",
+      "conclusion": "success",
       "event": "push",
       "branch": "main",
       "created_at": "2026-12-13T01:50:07Z",
-      "duration_min": 0.0,
+      "duration_min": 0.4,
       "html_url": "https://github.com/DigitalIndiaArchiver/KLGazette/actions/runs/49053168753",
       "run_number": 4
     },
@@ -366,21 +406,30 @@
   "artifacts": [
     {
       "file": "kerala.db",
-      "size_bytes": 41353216,
+      "size_bytes": 41361408,
       "size": "39.4 MB",
-      "sha256": "63281a6823a9abe3e3340f693e7a97350ae48aaee500e1856c399856858bcaa5",
+      "sha256": "2236edfc779419783f3a4d7d33a3ee6d03ed0fed39c9a69e24c3d6be1116700b",
       "modified_in_git": null,
       "url": "artifacts/kerala.db",
       "kind": "SQLite DB"
     },
     {
       "file": "entries.csv",
-      "size_bytes": 21306452,
-      "size": "20.3 MB",
-      "sha256": "f37f92c02d5ed50c416c2053bf56e19f695c66ee5e33eeabf9d74df1a6251368",
+      "size_bytes": 21413007,
+      "size": "20.4 MB",
+      "sha256": "58404791f68e1e24c5af723fc7a5b763f67108c9f228227f19bde1d04cd34c48",
       "modified_in_git": null,
       "url": "artifacts/entries.csv",
       "kind": "CSV export"
+    },
+    {
+      "file": "REPORT.txt",
+      "size_bytes": 1336,
+      "size": "1.3 KB",
+      "sha256": "d4c00ce940fb1125c6aa2003af3879552ec0e655a8934af045b444daf36d3a7b",
+      "modified_in_git": null,
+      "url": "artifacts/REPORT.txt",
+      "kind": "Report"
     }
   ],
   "state": {
@@ -401,8 +450,8 @@
     ]
   },
   "embeddings": {
-    "documents": 58592,
+    "documents": 58603,
     "issuers": 200,
-    "embeddings_bytes": 14999552
+    "embeddings_bytes": 15002368
   }
 }

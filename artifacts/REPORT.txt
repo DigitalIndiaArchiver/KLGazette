@@ -1,0 +1,10 @@
+  total: 58603
+  live: 676
+  dead: 0
+  unchecked: 54803
+  distinct_series: ['kerala_new', 'keralacompose']
+  by_year: {2007: {'total': 1394, 'live': 126, 'unchecked': 394}, 2008: {'total': 2074, 'live': 154, 'unchecked': 1074}, 2009: {'total': 2194, 'live': 249, 'unchecked': 1194}, 2010: {'total': 1983, 'live': 147, 'unchecked': 1183}, 2011: {'total': 2046, 'live': 0, 'unchecked': 2046}, 2012: {'total': 2228, 'live': 0, 'unchecked': 2228}, 2013: {'total': 2165, 'live': 0, 'unchecked': 2165}, 2014: {'total': 2066, 'live': 0, 'unchecked': 2066}, 2015: {'total': 1926, 'live': 0, 'unchecked': 1926}, 2016: {'total': 1433, 'live': 0, 'unchecked': 1433}, 2017: {'total': 1441, 'live': 0, 'unchecked': 1441}, 2018: {'total': 1236, 'live': 0, 'unchecked': 1236}, 2019: {'total': 1785, 'live': 0, 'unchecked': 1785}, 2020: {'total': 3868, 'live': 0, 'unchecked': 3868}, 2021: {'total': 4645, 'live': 0, 'unchecked': 4645}, 2022: {'total': 585, 'live': 0, 'unchecked': 585}, 2023: {'total': 487, 'live': 0, 'unchecked': 487}, 2024: {'total': 8721, 'live': 0, 'unchecked': 8721}, 2025: {'total': 8896, 'live': 0, 'unchecked': 8896}, 2026: {'total': 7430, 'live': 0, 'unchecked': 7430}}
+  by_series: {'kerala_new': 33069, 'keralacompose': 25534}
+  last_checked: 2026-12-15T00:28:38.372550+00:00
+  date_min: 2007-05-22
+  date_max: 2026-12-14
